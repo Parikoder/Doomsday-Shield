@@ -36,3 +36,10 @@ Until you've seen the movie, don't open the YouTube app (disable it if your phon
 
 ## After the movie
 Turn off or remove the extension or script, and turn the YouTube app back on.
+
+## Deploy the download page to Vercel
+`index.html` is a static page that shares the tool. Deploying it doesn't install the blocker.
+
+1. In Vercel, choose **Add New > Project** and import this repository.
+2. Set **Framework Preset** to **Other**. Keep the root directory as the repository root.
+3. Leave the build settings at their defaults (no build command is needed), then click **Deploy**.

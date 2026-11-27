@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doomsday Shield</title>
+<meta name="description" content="Hide likely Doomsday spoilers on YouTube until you've watched the movie.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#9da7b3;--accent:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:32px 16px}
+h1{font-size:2rem;margin:0}h2{font-size:1.2rem;margin-top:0}
+.muted{color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+a{color:var(--accent)}
+.btn{display:block;text-align:center;background:var(--accent);color:#04130a;font-weight:700;text-decoration:none;padding:12px;border-radius:8px}
+li{margin:6px 0}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>🛡️ Doomsday Shield</h1>
+<p>Hide likely spoilers on YouTube until you've watched the movie.</p>
+
+<section>
+<h2>Android phone</h2>
+<p class="muted">Works on the YouTube website in Firefox, not in the YouTube app.</p>
+<ol>
+<li>Install <b>Firefox</b> from the Play Store.</li>
+<li>In the Firefox menu, open <b>Extensions</b> and add <b>Tampermonkey</b>.</li>
+<li>Open this page in Firefox and tap the button below. Tap <b>Install</b> if Tampermonkey asks.</li>
+<li>If it doesn't ask, copy the script text into a new Tampermonkey script and save.</li>
+<li>In Firefox settings, turn off opening links in apps.</li>
+<li>Open <code>m.youtube.com</code> in Firefox. Don't open the YouTube app, and turn off its notifications.</li>
+</ol>
+<a class="btn" href="https://raw.githubusercontent.com/Parikoder/Doomsday-Shield/main/android/spoiler-shield.user.js">Get Android script</a>
+</section>
+
+<section>
+<h2>Computer (Chrome or Edge)</h2>
+<ol>
+<li>Download the ZIP and unzip it to a folder you will keep.</li>
+<li>Open <code>chrome://extensions</code> or <code>edge://extensions</code>.</li>
+<li>Turn on <b>Developer mode</b>.</li>
+<li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder.</li>
+<li>Refresh YouTube.</li>
+</ol>
+<a class="btn" href="https://github.com/Parikoder/Doomsday-Shield/archive/refs/heads/main.zip">Download ZIP</a>
+</section>
+
+<section>
+<h2>Good to know</h2>
+<p>No blocker catches everything. It can't read text inside thumbnails or hear audio, and vague titles can get through. It may also hide unrelated videos.</p>
+<p class="muted">After the movie, turn off or remove the extension or script.</p>
+</section>
+
+<p class="muted">Unofficial fan project, not affiliated with Marvel or YouTube. <a href="https://github.com/Parikoder/Doomsday-Shield">Source and instructions</a></p>
+</main>
+</body>
+</html>
