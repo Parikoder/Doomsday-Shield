@@ -1,5 +1,7 @@
 # Doomsday Shield
 
+<img src="assets/logo.jpg" alt="Doomsday Shield logo" width="240">
+
 Hides likely *Avengers: Doomsday* spoilers on YouTube until you've watched the movie.
 This is an unofficial fan project, not affiliated with Marvel or YouTube.
 
@@ -32,7 +34,7 @@ Until you've seen the movie, don't open the YouTube app (disable it if your phon
 - It can't read text inside thumbnails or hear audio, and vague titles can get through.
 - Words such as "doom" and "marvel" also hide unrelated videos. You can remove them.
 - Testing used mock YouTube pages in Chromium. It hasn't been tested on live YouTube, in Firefox or with Tampermonkey.
-  The settings popup and Shorts blocking are also untested.
+  A settings toggle was checked in the extension popup. Shorts blocking is untested.
 
 ## After the movie
 Turn off or remove the extension or script, and turn the YouTube app back on.

@@ -1,10 +1,35 @@
-<!doctype html><meta charset="utf-8">
-<style>body{width:280px;font:14px sans-serif;margin:14px}label{display:block;margin:8px 0}textarea{width:100%;box-sizing:border-box}</style>
-<h3>🛡️ Spoiler Shield</h3>
-<label><input type="checkbox" id="enabled"> Protection on</label>
-<label><input type="checkbox" id="hideComments"> Hide comments and live chat</label>
-<label><input type="checkbox" id="hideShorts"> Block Shorts</label>
-<label><input type="checkbox" id="blurThumbs"> Strict: blur video thumbnails</label>
-<label>Blocked words (one per line)<textarea id="keywords" rows="10"></textarea></label>
-<button id="save">Save</button> <span id="status"></span>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Doomsday Shield</title>
+<style>
+:root{color-scheme:dark}
+body{width:320px;margin:0;padding:16px;background:#000;color:#f5f5f7;font:14px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+header img{width:52px;height:52px;border-radius:12px;border:1px solid #333}
+h1{font-size:19px;letter-spacing:-.01em;margin:0}
+.sub,#status{color:#a1a1a6;font-size:12px}
+.group{background:#1c1c1e;border-radius:12px;padding:0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.row+.row{border-top:1px solid #38383a}
+input[type=checkbox]{appearance:none;flex:none;width:44px;height:26px;margin:0;border-radius:13px;background:#48484a;position:relative;cursor:pointer;transition:background .2s}
+input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s ease-out}
+input:checked{background:#e0192d!important}input:checked::after{transform:translateX(18px)}
+:focus-visible{outline:2px solid #6cb4ff;outline-offset:2px}
+h2{font-size:13px;color:#a1a1a6;margin:16px 12px 6px;font-weight:500}
+textarea{width:100%;box-sizing:border-box;background:#1c1c1e;color:#f5f5f7;border:1px solid #38383a;border-radius:12px;padding:10px 12px;font:inherit;resize:vertical}
+#status{min-height:17px;margin:6px 12px 0}
+@media (prefers-reduced-motion:reduce){input,input::after{transition:none!important}}
+</style></head><body>
+<header><img src="icons/icon128.png" alt=""><div><h1>Doomsday Shield</h1><div class="sub">Spoiler protection for YouTube</div></div></header>
+<div class="group">
+<label class="row">Protection<input type="checkbox" role="switch" id="enabled"></label>
+</div>
+<h2>Options</h2>
+<div class="group">
+<label class="row">Hide comments and live chat<input type="checkbox" role="switch" id="hideComments"></label>
+<label class="row">Block Shorts<input type="checkbox" role="switch" id="hideShorts"></label>
+<label class="row">Blur thumbnails<input type="checkbox" role="switch" id="blurThumbs"></label>
+</div>
+<h2><label for="keywords">Blocked words, one per line</label></h2>
+<textarea id="keywords" rows="7" spellcheck="false"></textarea>
+<div id="status" role="status">Changes save automatically.</div>
 <script src="matcher.js"></script><script src="popup.js"></script>
+</body></html>
