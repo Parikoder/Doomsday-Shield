@@ -60,7 +60,7 @@ Never put the key in this repository.
 
 ### Limits
 - Google's default allows 100 searches a day, shared by all visitors. Identical requests are cached to save searches.
-- The home list shows popular videos in India, up to 50.
+- The home list shows popular videos in India. Each batch has up to 50; **Load more** gets the next one. Loading more search results uses another search from the daily limit.
 - Filtering checks titles, channel names, tags and descriptions. It can't check thumbnails, audio or video.
 - YouTube's embedded player can show other videos, for example when paused. The page closes the player when a video ends.
 - Tested with simulated YouTube responses, not with a real API key or a live deployment.

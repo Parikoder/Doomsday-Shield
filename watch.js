@@ -4,6 +4,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch {} }
 };
 let items = [], matches, player = null, current = null, request = 0;
+let nextPage = "", activeQuery = "";
 
 function buildMatcher() {
   matches = dsbBuildMatcher(DSB_DEFAULTS.keywords.concat($("words").value.split("\n")));
@@ -72,26 +73,37 @@ function linkId(text) {
   const m = text.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/);
   return m ? m[1] : null;
 }
-async function load(query) {
+async function load(query, page = "") {
   const mine = ++request;
-  closePlayer();
-  items = []; $("grid").replaceChildren();
+  $("more").disabled = true;
+  if (!page) {
+    closePlayer();
+    items = []; nextPage = ""; activeQuery = query;
+    $("grid").replaceChildren(); $("more").hidden = true;
+  }
   $("status").textContent = "Loading…";
   const id = linkId(query);
-  const params = id ? "?id=" + id : query ? "?q=" + encodeURIComponent(query) : "";
+  const search = new URLSearchParams(id ? { id } : query ? { q: query } : {});
+  if (page) search.set("page", page);
+  const params = search.size ? "?" + search : "";
   try {
     const r = await fetch("/api/youtube" + params);
     const data = await r.json();
     if (mine !== request) return;
     if (!r.ok) { $("status").textContent = ERRORS[data.error] || "Couldn't load videos. Try again."; return; }
-    items = data.items;
+    const seen = new Set(items.map(v => v.id));
+    items = items.concat(data.items.filter(v => !seen.has(v.id)));
+    nextPage = data.next || "";
+    $("more").hidden = !nextPage;
     render();
-    if (id && items[0]) {
+    if (id && !page && items[0]) {
       if (isSpoiler(items[0])) $("status").textContent = "That video is blocked as a possible spoiler.";
       else play(items[0]);
     }
   } catch {
     if (mine === request) $("status").textContent = "Couldn't load videos. Check your connection and deployment.";
+  } finally {
+    if (mine === request) $("more").disabled = false;
   }
 }
 $("words").value = store.get("dsb-words") || "";
@@ -109,5 +121,6 @@ $("words").oninput = () => {
   if (items.length) render();
 };
 $("close").onclick = closePlayer;
+$("more").onclick = () => load(activeQuery, nextPage);
 $("search").onsubmit = e => { e.preventDefault(); load($("q").value.trim()); };
 load("");
