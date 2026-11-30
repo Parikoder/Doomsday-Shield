@@ -45,3 +45,22 @@ Turn off or remove the extension or script, and turn the YouTube app back on.
 1. In Vercel, choose **Add New > Project** and import this repository.
 2. Set **Framework Preset** to **Other**. Keep the root directory as the repository root.
 3. Leave the build settings at their defaults (no build command is needed), then click **Deploy**.
+
+## Watch page (`watch.html`)
+Search and watch YouTube on this site with likely spoilers filtered out. It has no YouTube sign-in or personal feed.
+
+### Setup on Vercel
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable **YouTube Data API v3**.
+2. Under **APIs & Services > Credentials**, create an API key. Restrict it to **YouTube Data API v3**.
+   Don't add a website (referrer) restriction, because the key is used by the server.
+3. In your Vercel project, open **Settings > Environment Variables**. Add `YOUTUBE_API_KEY` with the key.
+4. Redeploy, then open `/watch.html`.
+
+Never put the key in this repository.
+
+### Limits
+- Google's default allows 100 searches a day, shared by all visitors. Identical requests are cached to save searches.
+- The home list shows popular videos in India, up to 50.
+- Filtering checks titles, channel names, tags and descriptions. It can't check thumbnails, audio or video.
+- YouTube's embedded player can show other videos, for example when paused. The page closes the player when a video ends.
+- Tested with simulated YouTube responses, not with a real API key or a live deployment.

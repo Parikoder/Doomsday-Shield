@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Watch · Doomsday Shield</title>
+<link rel="icon" href="extension/icons/icon32.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#000;color:#f5f5f7;font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif}
+nav{display:flex;align-items:center;gap:10px;max-width:1100px;margin:auto;padding:10px 16px;font-weight:600}
+nav img{width:36px;height:36px;border-radius:9px}nav a{color:inherit;text-decoration:none}nav a:last-child{margin-left:auto;font-weight:400;font-size:14px}
+main{max-width:1100px;margin:auto;padding:0 16px 32px}
+form{display:flex;gap:8px;margin:8px 0}
+input,textarea{width:100%;min-width:0;background:#1c1c1e;color:inherit;border:1px solid #38383a;border-radius:14px;padding:12px;font:inherit}
+button{min-height:44px;padding:8px 18px;border:0;border-radius:22px;background:#d70015;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.97)}:focus-visible{outline:3px solid #6cb4ff;outline-offset:2px}
+.muted{color:#a1a1a6;font-size:14px}
+details{margin:12px 0}summary{cursor:pointer;padding:8px 0}
+label.check{display:flex;gap:8px;align-items:center;min-height:44px}label.check input{width:20px;height:20px;accent-color:#d70015}
+#player-box{margin:12px auto;max-width:860px}#frame{aspect-ratio:16/9;background:#111}#frame iframe{width:100%;height:100%;border:0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px 14px}
+.card{display:block;min-width:0;padding:0;background:none;text-align:left;border-radius:14px;font-weight:400}
+.thumb{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#1c1c1e}
+.thumb img{width:100%;height:100%;object-fit:cover}.blur .thumb img{filter:blur(18px);transform:scale(1.15)}
+.card b,.card span.muted{display:block;margin-top:6px;overflow-wrap:anywhere}
+footer{margin-top:32px;color:#a1a1a6;font-size:13px;text-align:center}footer a{color:#6cb4ff}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<nav><img src="extension/icons/icon128.png" alt=""><a href="/">Doomsday Shield</a><a href="/">Setup guide</a></nav>
+<main>
+<form id="search" role="search">
+<input id="q" type="search" maxlength="100" placeholder="Search or paste a link" aria-label="Search or paste a YouTube link">
+<button>Search</button>
+</form>
+<details>
+<summary>Spoiler settings</summary>
+<label class="check"><input type="checkbox" id="blur" checked>Blur thumbnails</label>
+<label for="words">Extra blocked words, one per line (saved in this browser)</label>
+<textarea id="words" rows="4"></textarea>
+</details>
+<section id="player-box" hidden>
+<div id="frame"></div>
+<p class="muted">YouTube's player can show other videos, for example when paused. Look away or close the video.</p>
+<button id="close" type="button">Close video</button>
+</section>
+<p id="status" role="status" class="muted"></p>
+<div id="grid" class="blur"></div>
+<footer>Unofficial project, not affiliated with Marvel or YouTube. No filter catches every spoiler.<br>
+Uses YouTube API Services. By using this page you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Searches are sent to this site's server and YouTube. Blocked words and the blur setting stay in your browser.</footer>
+</main>
+<script src="extension/matcher.js"></script>
+<script src="watch.js"></script>
+</body>
+</html>
